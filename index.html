@@ -52,9 +52,6 @@
 <body>
     <a class="skip-link" href="#main-content" data-i18n="skip">Saltar para o conteúdo</a>
 
-    <!-- Preloader -->
-    <div id="preloader" aria-hidden="true"></div>
-
     <!-- Back to top -->
     <button id="backTop" aria-label="Voltar ao topo" data-i18n-aria="backTop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
@@ -92,11 +89,11 @@
     <section class="hero" id="inicio">
         <div class="hero-slides" aria-hidden="true">
             <div class="hero-slide active" style="background-image:url('img/foto-1.jpg')"></div>
-            <div class="hero-slide" style="background-image:url('img/foto-2.jpg')"></div>
-            <div class="hero-slide" style="background-image:url('img/foto-3.jpg')"></div>
-            <div class="hero-slide" style="background-image:url('img/foto-4.jpg')"></div>
-            <div class="hero-slide slide-face" style="background-image:url('img/slide-5.jpg');background-position:center top"></div>
-            <div class="hero-slide slide-face" style="background-image:url('img/slide-6.jpg');background-position:center top"></div>
+            <div class="hero-slide" data-bg="img/foto-2.jpg"></div>
+            <div class="hero-slide" data-bg="img/foto-3.jpg"></div>
+            <div class="hero-slide" data-bg="img/foto-4.jpg"></div>
+            <div class="hero-slide slide-face" data-bg="img/slide-5.jpg" style="background-position:center top"></div>
+            <div class="hero-slide slide-face" data-bg="img/slide-6.jpg" style="background-position:center top"></div>
         </div>
         <div class="bg-overlay"></div>
         <div class="container hero-content">

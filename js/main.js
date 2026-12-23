@@ -168,10 +168,6 @@
     });
     applyLang(currentLang);
 
-    // Preloader
-    function hidePreloader() { var pre = $('#preloader'); if (pre) pre.classList.add('done'); }
-    window.addEventListener('load', hidePreloader);
-    setTimeout(hidePreloader, 2500);
 
     // Scroll animations
     var animEls = $('[data-anim]', true);
@@ -190,19 +186,20 @@
 
     // Navbar + scrollspy
     var navbar = $('#navbar'), backTop = $('#backTop');
+    var scrollLinks = $('#navList a.scroll', true).map(function (link) {
+        var hash = link.getAttribute('href');
+        return (hash && hash.charAt(0) === '#') ? { link: link, section: $(hash) } : null;
+    }).filter(Boolean);
     function onScroll() {
         var st = window.pageYOffset || document.documentElement.scrollTop;
         if (navbar) navbar.classList.toggle('navbar-scrolled', st > 100);
         if (backTop) backTop.classList.toggle('active', st > 100);
-        var links = $('#navList a.scroll', true), pos = st + 200;
-        var hasHash = links.some(function(l){ var h=l.getAttribute('href'); return h && h.charAt(0)==='#'; });
-        if (hasHash) links.forEach(function (link) {
-            var hash = link.getAttribute('href');
-            if (!hash || hash.charAt(0) !== '#') return;
-            var section = $(hash);
-            if (!section) return;
-            var active = pos >= section.offsetTop && pos < section.offsetTop + section.offsetHeight;
-            link.classList.toggle('active', active);
+        if (!scrollLinks.length) return;
+        var pos = st + 200;
+        scrollLinks.forEach(function (item) {
+            if (!item.section) return;
+            var top = item.section.offsetTop, h = item.section.offsetHeight;
+            item.link.classList.toggle('active', pos >= top && pos < top + h);
         });
     }
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -225,11 +222,30 @@
     });
     if (backTop) backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-    // Hero slideshow
+    // Hero slideshow (lazy-load slide backgrounds to keep first paint fast)
     var heroSlides = $('.hero-slide', true);
     if (heroSlides.length > 1) {
         var si = 0;
-        setInterval(function () { heroSlides[si].classList.remove('active'); si = (si + 1) % heroSlides.length; heroSlides[si].classList.add('active'); }, 5000);
+        function ensureSlideBg(slide) {
+            var bg = slide && slide.getAttribute('data-bg');
+            if (bg) { slide.style.backgroundImage = "url('" + bg + "')"; slide.removeAttribute('data-bg'); }
+        }
+        // Load the next slide image ahead of time; others load when needed.
+        ensureSlideBg(heroSlides[1]);
+        var heroTimer = null;
+        function startHero() {
+            if (heroTimer) return;
+            heroTimer = setInterval(function () {
+                heroSlides[si].classList.remove('active');
+                si = (si + 1) % heroSlides.length;
+                ensureSlideBg(heroSlides[si]);
+                ensureSlideBg(heroSlides[(si + 1) % heroSlides.length]);
+                heroSlides[si].classList.add('active');
+            }, 5000);
+        }
+        function stopHero() { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } }
+        document.addEventListener('visibilitychange', function () { document.hidden ? stopHero() : startHero(); });
+        startHero();
     }
 
     // Counters
@@ -439,18 +455,24 @@
                 root.classList.add('is-dragging');
                 viewport.classList.add('is-dragging');
             }
+            var rafMove = 0;
             function move(e) {
                 if (!dragging) return;
                 var dx = e.clientX - startX, dy = e.clientY - startY;
                 if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) return;
                 if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
                 dragX = dx;
-                track.style.transform = 'translate3d(' + (startTransform + dx) + 'px,0,0)';
-                syncPositions();
+                if (rafMove) return;
+                rafMove = requestAnimationFrame(function () {
+                    rafMove = 0;
+                    if (!dragging) return;
+                    track.style.transform = 'translate3d(' + (startTransform + dragX) + 'px,0,0)';
+                });
             }
             function up() {
                 if (!dragging) return;
                 dragging = false;
+                if (rafMove) { cancelAnimationFrame(rafMove); rafMove = 0; }
                 root.classList.remove('is-dragging');
                 viewport.classList.remove('is-dragging');
                 var threshold = Math.min(90, step() * 0.16);

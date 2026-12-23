@@ -69,27 +69,6 @@ a:hover { color: var(--link-hover); }
 .mt-5 { margin-top: 3rem; }
 .w-100 { width: 100%; }
 
-/* ---------- Preloader ---------- */
-#preloader {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 9999;
-    overflow: hidden;
-    background: #fff;
-}
-#preloader:before {
-    content: "";
-    position: fixed;
-    top: calc(50% - 30px);
-    left: calc(50% - 30px);
-    border: 6px solid var(--primary);
-    border-top-color: #bfe0fd;
-    border-radius: 50%;
-    width: 60px; height: 60px;
-    animation: animate-preloader 1s linear infinite;
-}
-@keyframes animate-preloader { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);} }
-#preloader.done { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s ease; }
 
 /* ---------- Back to top ---------- */
 #backTop {
@@ -220,12 +199,11 @@ body.nav-open { overflow: hidden; }
     background-size: cover;
     background-position: center 12%;
     opacity: 0;
-    transform: scale(1.06);
-    transition: opacity 1.4s ease-in-out, transform 7s linear;
+    transition: opacity 1.2s ease-in-out;
+    will-change: opacity;
 }
 .hero-slide.active {
     opacity: 1;
-    transform: scale(1);
 }
 .bg-overlay {
     position: absolute; inset: 0;
