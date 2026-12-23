@@ -58,6 +58,7 @@
             'live.culiagente.desc': 'Digital assistant for a gourmet restaurant and supermarket, with menu, reservations, recipes and AI customer service.',
             'live.vessence.desc': 'Website for an aesthetics, massage therapy and wellness studio, with services, gallery and treatment booking.',
             'live.saudesmart.desc': 'Digital healthcare platform in Angola: appointment booking, exams, specialties and integrated clinical follow-up.',
+            'live.pluswork.desc': 'Project, task and team management platform. Plan, assign, track deadlines and collaborate with clarity.',
             'projects.filter.all': 'All', 'projects.filter.featured': 'Featured', 'projects.filter.enterprise': 'Enterprise', 'projects.filter.web': 'Web', 'projects.filter.ai': 'AI & Data',
             'projects.caseStudy': 'Case study', 'projects.viewRepos': 'View repositories', 'projects.tag.needsVerification': 'Needs verification', 'projects.tag.inProgress': 'In progress', 'projects.tag.learning': 'Learning',
             'projects.salya.cat': 'Enterprise System / Fintech', 'projects.salya.desc': 'Payroll receipt and processing management platform. Investigated from provided context and related public repository; individual contribution requires confirmation.',
