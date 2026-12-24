@@ -62,7 +62,9 @@ export default function CarouselManager() {
       function step(): number {
         const all = trackEl.querySelectorAll('.carousel-item');
         if (!all.length) return 0;
-        return (all[0] as HTMLElement).getBoundingClientRect().width + gapPx();
+        // offsetWidth ignora transforms (scale/rotate) aplicados pelas classes
+        // is-center/is-edge/is-outside; o rect variava e tornava o passo instavel.
+        return (all[0] as HTMLElement).offsetWidth + gapPx();
       }
 
       function build(): void {
@@ -149,6 +151,11 @@ export default function CarouselManager() {
       }
 
       on(trackEl, 'transitionend', function (e: TransitionEvent) {
+        // So a transicao do proprio track interessa: os cards tambem tem
+        // transicoes de transform cujos eventos sobem em bolha ate aqui e,
+        // se fossem tratados, causariam um ciclo infinito de
+        // normalize() -> syncPositions() -> novas transicoes.
+        if (e.target !== trackEl) return;
         if (e.propertyName !== 'transform' || jumping) return;
         normalize();
       });
