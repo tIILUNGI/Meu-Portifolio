@@ -59,7 +59,7 @@ const en: Record<string, string> = {
             'exp.eyebrow': 'Experience', 'exp.title': 'Practical experience and collaboration', 'exp.lead': 'Experiences presented based on available portfolio information and provided professional context. Items without full validation are marked for confirmation.',
 
 
-            'exp.type.collab': 'Collaboration', 'exp.type.freelance': 'Freelance', 'exp.type.entrepreneur': 'Entrepreneurship', 'exp.type.design': 'Design', 'exp.more': 'View details →',
+            'exp.type.collab': 'Collaboration', 'exp.type.freelance': 'Freelance', 'exp.type.entrepreneur': 'Entrepreneurship', 'exp.type.design': 'Design', 'exp.more': 'View details',
 
 
             'exp.ilungi.date': 'Current', 'exp.ilungi.role': 'Collaborator / Software Developer — ILUNGI', 'exp.ilungi.short': 'Ongoing collaboration in software initiatives, digital systems and technology products.', 'exp.ilungi.desc': 'Currently collaborating at ILUNGI, participating in software and digital system initiatives. The work involves development, technical collaboration and support in building solutions oriented to real problems.',

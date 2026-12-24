@@ -111,6 +111,22 @@ export default function Hero() {
           <a href="https://linkedin.com/in/ebenezer-vilola-0b1377287" target="_blank" rel="noopener noreferrer" className="hero-link">LinkedIn</a>
           <a href="https://wa.me/244938229459" target="_blank" rel="noopener noreferrer" className="hero-link">WhatsApp</a>
         </div>
+        <div className="hero-code" aria-hidden="true">
+          <div className="hero-code-head">
+            <span className="hero-code-dots"><i></i><i></i><i></i></span>
+            <span className="hero-code-file">developer.ts</span>
+            <span className="hero-code-lang">TS</span>
+          </div>
+          <pre className="hero-code-body"><code>
+            <span className="hero-code-line"><span className="tok-kw">const</span> <span className="tok-var">developer</span> <span className="tok-punc">=</span> <span className="tok-punc">{'{'}</span></span>
+            <span className="hero-code-line ind"><span className="tok-prop">name</span><span className="tok-punc">:</span> <span className="tok-str">"Ebenezer Vilola"</span><span className="tok-punc">,</span></span>
+            <span className="hero-code-line ind"><span className="tok-prop">role</span><span className="tok-punc">:</span> <span className="tok-str">"Software Developer"</span><span className="tok-punc">,</span></span>
+            <span className="hero-code-line ind"><span className="tok-prop">focus</span><span className="tok-punc">:</span> <span className="tok-punc">[</span><span className="tok-str">"AI"</span><span className="tok-punc">,</span> <span className="tok-str">"Systems"</span><span className="tok-punc">,</span> <span className="tok-str">"Web"</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
+            <span className="hero-code-line ind"><span className="tok-prop">stack</span><span className="tok-punc">:</span> <span className="tok-punc">[</span><span className="tok-str">"React"</span><span className="tok-punc">,</span> <span className="tok-str">"TypeScript"</span><span className="tok-punc">,</span> <span className="tok-str">"Node.js"</span><span className="tok-punc">]</span><span className="tok-punc">,</span></span>
+            <span className="hero-code-line ind"><span className="tok-prop">openTo</span><span className="tok-punc">:</span> <span className="tok-str">"new opportunities"</span><span className="tok-punc">,</span></span>
+            <span className="hero-code-line"><span className="tok-punc">{'}'}</span><span className="tok-punc">;</span><span className="hero-code-caret"></span></span>
+          </code></pre>
+        </div>
       </div>
     </section>
   );
