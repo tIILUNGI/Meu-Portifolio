@@ -752,21 +752,15 @@ textarea.form-control { resize: vertical; min-height: 140px; }
     border-radius: 99px;
 }
 
-/* ---------- Animações on-scroll (estilo AOS) ---------- */
+/* ---------- Scroll animations (style AOS) ---------- */
 .no-js [data-anim] { opacity: 1 !important; transform: none !important; }
 [data-anim] {
-    opacity: 0;
+    opacity: 1;
     transition-property: opacity, transform;
     transition-duration: 1s;
     transition-timing-function: ease-in-out;
-    will-change: opacity, transform;
 }
-[data-anim="fade-up"] { transform: translateY(46px); }
-[data-anim="fade-right"] { transform: translateX(-46px); }
-[data-anim="fade-left"] { transform: translateX(46px); }
-[data-anim="zoom-in"] { transform: scale(0.86); }
 [data-anim].aos-animate { opacity: 1; transform: none; }
-
 /* ---------- Responsivo extra ---------- */
 @media (max-width: 991px) {
     .hero-title { font-size: 32px; }
